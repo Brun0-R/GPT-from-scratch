@@ -4,7 +4,7 @@ import config
 from gpt_v3 import GPT, device
 from BPE_v3 import Tokenizer
 
-CHECKPOINT = "data/Test_1(15K)/best_model.pt"     # <- your training name here
+CHECKPOINT = "data/Test_1(sft)/sft_best.pt"     # <- your training name here
 
 bpe = Tokenizer.load(config.ROUTE_MIX_BPE)
 eos_id = bpe.special_caracters["<EOS>"]

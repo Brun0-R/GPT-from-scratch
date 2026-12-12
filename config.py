@@ -28,7 +28,6 @@ N_HEADS = 2
 
 # ---------------------------------------------------------------
 # v3: mixed corpus (TinyStories + Cosmopedia)
-# Everything above is untouched, so your old scripts keep working.
 # ---------------------------------------------------------------
 MIX_DIR = os.path.join("data", "mix")
 MIX_SOURCES = ["tinystories", "cosmopedia"]     # one text file per source and split

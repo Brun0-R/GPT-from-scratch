@@ -5,7 +5,7 @@ from BPE_v3 import Tokenizer
 from chat_format import reply
 from gpt_v3 import GPT, block_size, device
 
-CHECKPOINT = "data/Test_1(15K)/final_model.pt"
+CHECKPOINT = "data/Test_1(sft)/sft_best.pt"
 
 bpe = Tokenizer.load(config.ROUTE_MIX_BPE)
 model = GPT(vocab_size=bpe.vocab_size)

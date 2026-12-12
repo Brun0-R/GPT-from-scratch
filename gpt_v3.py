@@ -80,9 +80,6 @@ def get_lr(step):
 
 class CausalSelfAttention(nn.Module):
     """
-    ALL the heads at once. Same maths as Head + MultiHeadAttention of gpt_v2,
-    but in a few big operations instead of 6 small groups of operations.
-
     Shapes (B = batch, T = tokens, C = n_embd = 384, n_head = 6, head_size = 64):
         x                      (B, T, 384)
         c_attn(x)              (B, T, 1152)    = Q, K and V of every head, stacked
