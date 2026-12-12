@@ -1,11 +1,6 @@
 # GPT from scratch with a custom BPE tokenizer
 
 A small GPT language model written from scratch in PyTorch, trained on
-TinyStories with a BPE tokenizer I also built from scratch.
-
-## Why I built it
-
-A small GPT language model written from scratch in PyTorch, trained on
 TinyStories + Cosmopedia with a BPE tokenizer I also built from scratch,
 and then fine-tuned (SFT) to chat.
 
@@ -16,6 +11,11 @@ and then fine-tuned (SFT) to chat.
 - **Generation** (`generate_v3.py`): sampling with temperature and top-k.
 - **SFT** (`prepare_sft.py`, `sft.py`): fine-tuning on conversations so the model can chat.
 - **Chat** (`chat.py`): talk to the fine-tuned model.
+
+## Why I built it
+
+I built this project to understand the GPT architecture and tokenization
+in depth by implementing everything myself, and to have some fun doing it.
 
 ## Results
 

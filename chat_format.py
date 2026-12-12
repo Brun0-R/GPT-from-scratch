@@ -1,13 +1,3 @@
-"""
-The chat format, in ONE place. prepare_sft.py, sft.py and chat.py all use it.
-If training and chatting built the text in different ways, the model would get confused.
-
-A conversation looks like this (<EOS> is the special token of your tokenizer):
-
-    <EOS>User: Hi!\nAssistant: Hello, Ben!\nUser: ...\nAssistant: ...\n<EOS>
-
-Every piece is tokenized separately, so we always know which tokens belong to whom.
-"""
 import torch
 from torch.nn import functional as F
 

@@ -79,16 +79,6 @@ def get_lr(step):
 
 
 class CausalSelfAttention(nn.Module):
-    """
-    Shapes (B = batch, T = tokens, C = n_embd = 384, n_head = 6, head_size = 64):
-        x                      (B, T, 384)
-        c_attn(x)              (B, T, 1152)    = Q, K and V of every head, stacked
-        q, k, v                (B, T, 384)     each one
-        q, k, v after view     (B, T, 6, 64)   split the 384 numbers into 6 heads
-        after transpose(1, 2)  (B, 6, T, 64)   heads move next to the batch dimension
-        attention              (B, 6, T, 64)   each (batch, head) pair is independent
-        back to                (B, T, 384)
-    """
 
     def __init__(self, use_sdpa=None):
         super().__init__()
@@ -96,7 +86,7 @@ class CausalSelfAttention(nn.Module):
         self.head_size = n_embd // n_head
         self.use_sdpa = USE_SDPA if use_sdpa is None else use_sdpa
 
-        self.c_attn = nn.Linear(n_embd, 3 * n_embd, bias=False)   # your key/query/value had bias=False too
+        self.c_attn = nn.Linear(n_embd, 3 * n_embd, bias=False)
         self.proj = nn.Linear(n_embd, n_embd)
         self.attn_dropout = nn.Dropout(dropout)    # only used by the by-hand path
         self.resid_dropout = nn.Dropout(dropout)
@@ -117,7 +107,6 @@ class CausalSelfAttention(nn.Module):
                 q, k, v, dropout_p=dropout if self.training else 0.0, is_causal=True
             )
         else:
-            # The same steps by hand (this is what your Head did, for all heads together)
             att = (q @ k.transpose(-2, -1)) * self.head_size ** -0.5      # (B, 6, T, T)
             att = att.masked_fill(self.tril[:, :, :T, :T] == 0, float("-inf"))
             att = F.softmax(att, dim=-1)

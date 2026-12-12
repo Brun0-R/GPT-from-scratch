@@ -8,13 +8,6 @@ import config
 
 
 class Tokenizer:
-    """
-    Byte-level BPE. Same algorithm as your BPE.py, with three changes:
-      1. The merges are learned from a sample of SEVERAL files (one per source).
-      2. Special tokens are a list (e.g. ["<EOS>"]); they take the LAST ids of the vocab.
-      3. encode_file() writes the ids straight into a uint16 .bin file,
-         so there is no giant Python list in memory.
-    """
 
     PATTERN = "|".join(
         [
