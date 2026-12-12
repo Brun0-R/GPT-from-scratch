@@ -211,7 +211,7 @@ class GPT(nn.Module):
 
 if __name__ == "__main__":
     torch.manual_seed(1337)
-    print(f"Usando dispositivo: {device}")
+    print(f"Using device: {device}")
     print(f"Attention: {'scaled_dot_product_attention' if USE_SDPA else 'by hand (fused heads)'}")
 
     bpe = Tokenizer.load(config.ROUTE_MIX_BPE)
@@ -227,7 +227,7 @@ if __name__ == "__main__":
 
     model = GPT(vocab_size=vocab_size)
     m = model.to(device)
-    print(f"Parámetros del modelo: {sum(p.numel() for p in m.parameters())/1e6:.2f}M")
+    print(f"Model parameters: {sum(p.numel() for p in m.parameters())/1e6:.2f}M")
 
     optimizer = torch.optim.AdamW(m.parameters(), lr=learning_rate)
 
@@ -284,7 +284,7 @@ if __name__ == "__main__":
             )
 
     torch.save(m.state_dict(), ruta / "final_model.pt")
-    print(f"Modelo final guardado en: {ruta / 'final_model.pt'}")
+    print(f"Final model saved to: {ruta / 'final_model.pt'}")
 
     # Generate from the model. EOS = "a new document starts here".
     m.eval()

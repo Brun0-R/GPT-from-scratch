@@ -70,7 +70,7 @@ if __name__ == "__main__":
     torch.manual_seed(1337)
     np.random.seed(1337)
     random.seed(1337)
-    print(f"Usando dispositivo: {device}")
+    print(f"Using device: {device}")
 
     bpe = Tokenizer.load(config.ROUTE_MIX_BPE)
     train_x, train_y = np.load(os.path.join(SFT_DIR, "train_x.npy")), np.load(os.path.join(SFT_DIR, "train_y.npy"))

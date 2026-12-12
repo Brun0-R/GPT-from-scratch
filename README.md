@@ -51,6 +51,9 @@ Jack was so excited. He grabbed the box and put all the dolls in the box. Everyo
 
 ### After SFT
 
+After SFT the model answers in a conversational style, but it doesn't
+really follow what the user says yet. At 13.8M parameters, that's expected.
+
 #### Story
 
 > Once upon a time, there was a big, shiny balloon that could fly very high and low until it touched the sky. It wanted to help the balloon fly very high in the sky. So, one day, a wise old owl came along. The owl told the balloon to the balloon, "If you help me, you can help me plant the balloon." The balloon was happy and said, "Thank you, tree!" The owl and the balloon flew to the balloon and landed down to drink water. They both drank the water and felt very full and happy. The end.<EOS>
